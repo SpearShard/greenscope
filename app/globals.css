@@ -1,16 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --background: #000000;
+  --background: #0a0a0a;
   --foreground: #ffffff;
   --blue: #4A90E2;
   --teal: #2ACFCF;
-  --light-gray: #f8f9fa;
+  --light-gray: #1a1a1a;
   --coral: #FF6F61;
-  --card-bg: rgba(255, 255, 255, 0.8);
-  --glass-bg: rgba(255, 255, 255, 0.15);
-  --glass-border: rgba(255, 255, 255, 0.2);
-  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  --card-bg: rgba(26, 26, 26, 0.8);
+  --glass-bg: rgba(26, 26, 26, 0.15);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+  --text-muted: #666666;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --hover-bg: rgba(255, 255, 255, 0.05);
+  --accent-gradient: linear-gradient(135deg, #4A90E2, #2ACFCF);
+  --dark-gradient: linear-gradient(135deg, #1a1a1a, #2a2a2a);
 }
 
 @theme inline {
@@ -18,17 +25,6 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-    --light-gray: #1a1a1a;
-    --card-bg: rgba(26, 26, 26, 0.8);
-    --glass-bg: rgba(26, 26, 26, 0.15);
-    --glass-border: rgba(255, 255, 255, 0.1);
-  }
 }
 
 body {
@@ -59,12 +55,13 @@ body {
 
 .glass-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+  border-color: rgba(255, 255, 255, 0.2);
 }
 
 /* Button Styles */
 .btn-primary {
-  background: linear-gradient(135deg, var(--blue), var(--teal));
+  background: var(--accent-gradient);
   color: white;
   border-radius: 9999px;
   padding: 0.75rem 1.5rem;
@@ -74,6 +71,7 @@ body {
   position: relative;
   overflow: hidden;
   z-index: 1;
+  box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
 }
 
 .btn-primary:before {
@@ -94,12 +92,12 @@ body {
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgba(74, 144, 226, 0.3);
+  box-shadow: 0 10px 25px rgba(74, 144, 226, 0.4);
 }
 
 .btn-secondary {
   background-color: transparent;
-  color: var(--foreground);
+  color: var(--text-primary);
   border: 1px solid var(--blue);
   border-radius: 9999px;
   padding: 0.75rem 1.5rem;
@@ -128,13 +126,61 @@ body {
 
 .btn-secondary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  border-color: var(--teal);
 }
 
 /* Section Styles */
 .section {
   padding: 4rem 2rem;
   position: relative;
+}
+
+/* Dark theme specific styles */
+.dark-bg {
+  background: var(--background);
+}
+
+.dark-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 1rem;
+  transition: all 0.3s ease;
+}
+
+.dark-card:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.dark-input {
+  background: rgba(26, 26, 26, 0.8);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  transition: all 0.3s ease;
+}
+
+.dark-input:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+}
+
+.dark-select {
+  background: rgba(26, 26, 26, 0.8);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  transition: all 0.3s ease;
+}
+
+.dark-select:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
 }
 
 /* Advanced Animation Classes */
@@ -217,21 +263,25 @@ body {
 h1 {
   font-size: 2.25rem;
   line-height: 1.2;
+  color: var(--text-primary);
 }
 
 h2 {
   font-size: 1.875rem;
   line-height: 1.3;
+  color: var(--text-primary);
 }
 
 h3 {
   font-size: 1.5rem;
   line-height: 1.4;
+  color: var(--text-primary);
 }
 
 p {
   font-size: 1rem;
   line-height: 1.6;
+  color: var(--text-secondary);
 }
 
 /* Responsive Spacing */
@@ -309,4 +359,22 @@ p {
 @keyframes slideUp {
   from { transform: translateY(20px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
+}
+
+/* Dark theme scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
 }

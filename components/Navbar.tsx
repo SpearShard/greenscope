@@ -32,13 +32,13 @@ const Navbar = () => {
 
   return (
     <nav 
-      className={`fixed w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-white shadow-md py-2' : 'bg-transparent py-4'}`}
+      className={`fixed w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-gray-900/95 backdrop-blur-md shadow-lg py-2' : 'bg-transparent py-4'}`}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-2">
-            <span className={`font-bold text-xl ${isScrolled ? 'text-[#4A90E2]' : 'text-white'}`}>GreenScope</span>
+            <span className={`font-bold text-xl ${isScrolled ? 'text-white' : 'text-white'}`}>GreenScope</span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -49,7 +49,7 @@ const Navbar = () => {
                 href={link.path}
                 className={`
                   ${pathname === link.path ? 'font-semibold' : 'font-normal'} 
-                  ${isScrolled ? 'text-gray-800 hover:text-[#4A90E2]' : 'text-white hover:text-gray-200'}
+                  ${isScrolled ? 'text-gray-300 hover:text-white' : 'text-white hover:text-gray-200'}
                   transition-colors duration-300
                 `}
               >
@@ -60,7 +60,7 @@ const Navbar = () => {
               href="/#join"
               className={`
                 px-4 py-2 rounded-md transition-all duration-300
-                ${isScrolled ? 'bg-[#4A90E2] text-white hover:bg-[#3A80D2]' : 'bg-white text-[#4A90E2] hover:bg-gray-100'}
+                ${isScrolled ? 'bg-gradient-to-r from-[#4A90E2] to-[#2ACFCF] text-white hover:opacity-90' : 'bg-white text-gray-900 hover:bg-gray-100'}
               `}
             >
               Join Waitlist
@@ -71,7 +71,7 @@ const Navbar = () => {
           <div className="md:hidden">
             <button 
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className={`${isScrolled ? 'text-gray-800' : 'text-white'} focus:outline-none`}
+              className={`${isScrolled ? 'text-white' : 'text-white'} focus:outline-none`}
             >
               <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 {isMobileMenuOpen ? (
@@ -87,7 +87,7 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-white shadow-lg">
+        <div className="md:hidden bg-gray-900/95 backdrop-blur-md shadow-lg border-t border-gray-700">
           <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
             {navLinks.map((link) => (
               <Link 
@@ -95,7 +95,7 @@ const Navbar = () => {
                 href={link.path}
                 className={`
                   block px-3 py-2 rounded-md text-base font-medium
-                  ${pathname === link.path ? 'bg-gray-100 text-[#4A90E2]' : 'text-gray-800 hover:bg-gray-50 hover:text-[#4A90E2]'}
+                  ${pathname === link.path ? 'bg-gray-800 text-white' : 'text-gray-300 hover:bg-gray-800 hover:text-white'}
                 `}
                 onClick={() => setIsMobileMenuOpen(false)}
               >
@@ -104,7 +104,7 @@ const Navbar = () => {
             ))}
             <Link 
               href="/#join"
-              className="block px-3 py-2 rounded-md text-base font-medium bg-[#4A90E2] text-white hover:bg-[#3A80D2]"
+              className="block px-3 py-2 rounded-md text-base font-medium bg-gradient-to-r from-[#4A90E2] to-[#2ACFCF] text-white hover:opacity-90"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               Join Waitlist
